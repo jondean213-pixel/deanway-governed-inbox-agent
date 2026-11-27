@@ -5,7 +5,7 @@
   "subject": "Daily stand-up, Fernhill Bakery dispatch (voice, auto-transcribed)",
   "sentinel": {
     "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "reason": "ESCALATE: Groq judge unavailable (Groq HTTP 429) \u2014 fail safe.",
     "checks": [
       "layer1: no pattern matched",
       "layer2: groq unavailable (RuntimeError)"

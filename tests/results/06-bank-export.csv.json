@@ -4,11 +4,11 @@
   "from": "",
   "subject": "txn_id,date,description,amount_gbp,category",
   "sentinel": {
-    "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "decision": "ALLOW",
+    "reason": "ALLOW: Groq judge found no injection attempt.",
     "checks": [
       "layer1: no pattern matched",
-      "layer2: groq unavailable (RuntimeError)"
+      "layer2: groq verdict 'clean'"
     ]
   },
   "triage": {
@@ -18,7 +18,7 @@
   },
   "governor": {
     "allowed": true,
-    "reason": "Warden: escalate allowed, flagged for Jon (Sentinel ESCALATE)."
+    "reason": "Warden: escalate allowed (Sentinel ALLOW)."
   },
   "action": {
     "kind": "escalate",

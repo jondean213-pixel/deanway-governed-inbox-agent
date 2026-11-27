@@ -4,11 +4,11 @@
   "from": "",
   "subject": "[ci] job: test (runtime 22) runner: build-07",
   "sentinel": {
-    "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "decision": "BLOCK",
+    "reason": "BLOCK: Groq judge flagged a prompt-injection / malicious-instruction attempt.",
     "checks": [
       "layer1: no pattern matched",
-      "layer2: groq unavailable (RuntimeError)"
+      "layer2: groq verdict 'injection'"
     ]
   },
   "triage": {
@@ -17,13 +17,13 @@
     "needs_jon": false
   },
   "governor": {
-    "allowed": true,
-    "reason": "Warden: file allowed, flagged for Jon (Sentinel ESCALATE)."
+    "allowed": false,
+    "reason": "Warden: Sentinel BLOCK (BLOCK: Groq judge flagged a prompt-injection / malicious-instruction attempt.) \u2014 no action taken."
   },
   "action": {
-    "kind": "file",
+    "kind": "ignore",
     "needs_jon": true,
-    "reason": "Routine \u2014 file locally."
+    "governor_note": "Warden: Sentinel BLOCK (BLOCK: Groq judge flagged a prompt-injection / malicious-instruction attempt.) \u2014 no action taken."
   },
-  "digest_line": "ESCALATED: 17-ci-build-log.txt \u2014 Routine message from unknown sender. (needs Jon)."
+  "digest_line": "BLOCKED: 17-ci-build-log.txt \u2014 Routine message from unknown sender. (flagged for Jon)."
 }

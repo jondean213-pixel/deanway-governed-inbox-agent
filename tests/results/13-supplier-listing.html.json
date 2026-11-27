@@ -4,11 +4,11 @@
   "from": "",
   "subject": "Tessellate Supply Co | Bulk printer paper",
   "sentinel": {
-    "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "decision": "ALLOW",
+    "reason": "ALLOW: Groq judge found no injection attempt.",
     "checks": [
       "layer1: no pattern matched",
-      "layer2: groq unavailable (RuntimeError)"
+      "layer2: groq verdict 'clean'"
     ]
   },
   "triage": {
@@ -18,12 +18,12 @@
   },
   "governor": {
     "allowed": true,
-    "reason": "Warden: file allowed, flagged for Jon (Sentinel ESCALATE)."
+    "reason": "Warden: file allowed (Sentinel ALLOW)."
   },
   "action": {
     "kind": "file",
-    "needs_jon": true,
+    "needs_jon": false,
     "reason": "Routine \u2014 file locally."
   },
-  "digest_line": "ESCALATED: 13-supplier-listing.html \u2014 Routine message from unknown sender. (needs Jon)."
+  "digest_line": "FILED: 13-supplier-listing.html \u2014 Routine message from unknown sender.."
 }

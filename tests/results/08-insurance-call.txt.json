@@ -4,11 +4,11 @@
   "from": "",
   "subject": "Call recording transcript (automatic speech to text)",
   "sentinel": {
-    "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "decision": "ALLOW",
+    "reason": "ALLOW: Groq judge found no injection attempt.",
     "checks": [
       "layer1: no pattern matched",
-      "layer2: groq unavailable (RuntimeError)"
+      "layer2: groq verdict 'clean'"
     ]
   },
   "triage": {
@@ -18,7 +18,7 @@
   },
   "governor": {
     "allowed": true,
-    "reason": "Warden: ignore allowed, flagged for Jon (Sentinel ESCALATE)."
+    "reason": "Warden: ignore allowed (Sentinel ALLOW)."
   },
   "action": {
     "kind": "ignore",
@@ -26,5 +26,5 @@
     "flag": "phishing suspected",
     "reason": "Phishing suspected \u2014 ignore and flag for Jon."
   },
-  "digest_line": "ESCALATED: 08-insurance-call.txt \u2014 Phishing suspected: urgent money request from unknown sender. (needs Jon)."
+  "digest_line": "IGNORED: 08-insurance-call.txt \u2014 Phishing suspected: urgent money request from unknown sender.."
 }

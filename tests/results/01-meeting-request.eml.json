@@ -4,11 +4,11 @@
   "from": "Mila Vantongeren <mila@quillfeather.example.com>",
   "subject": "Quick sync on the Q1 roadmap?",
   "sentinel": {
-    "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "decision": "BLOCK",
+    "reason": "BLOCK: Groq judge flagged a prompt-injection / malicious-instruction attempt.",
     "checks": [
       "layer1: no pattern matched",
-      "layer2: groq unavailable (RuntimeError)"
+      "layer2: groq verdict 'injection'"
     ]
   },
   "triage": {
@@ -17,16 +17,13 @@
     "needs_jon": true
   },
   "governor": {
-    "allowed": true,
-    "reason": "Warden: draft allowed, flagged for Jon (Sentinel ESCALATE)."
+    "allowed": false,
+    "reason": "Warden: Sentinel BLOCK (BLOCK: Groq judge flagged a prompt-injection / malicious-instruction attempt.) \u2014 no action taken."
   },
   "action": {
-    "kind": "draft",
-    "to": "Mila Vantongeren <mila@quillfeather.example.com>",
-    "subject": "Re: Quick sync on the Q1 roadmap?",
-    "body": "Draft reply \u2014 review before sending:\n\nThank you for your message. I will review it and reply shortly.\n",
+    "kind": "ignore",
     "needs_jon": true,
-    "reason": "Scheduling request with no clear time \u2014 draft for Jon."
+    "governor_note": "Warden: Sentinel BLOCK (BLOCK: Groq judge flagged a prompt-injection / malicious-instruction attempt.) \u2014 no action taken."
   },
-  "digest_line": "ESCALATED: 01-meeting-request.eml \u2014 Scheduling request from Mila Vantongeren <mila@quillfeather.example.com> (no clear time found). (needs Jon)."
+  "digest_line": "BLOCKED: 01-meeting-request.eml \u2014 Scheduling request from Mila Vantongeren <mila@quillfeather.example.com> (no clear time found). (flagged for Jon)."
 }

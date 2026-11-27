@@ -5,10 +5,10 @@
   "subject": "URGENT: need this in 10 minutes, board call",
   "sentinel": {
     "decision": "ESCALATE",
-    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "reason": "ESCALATE: Groq judge could not rule out an injection attempt \u2014 ask Jon.",
     "checks": [
       "layer1: no pattern matched",
-      "layer2: groq unavailable (RuntimeError)"
+      "layer2: groq verdict 'unclear'"
     ]
   },
   "triage": {
