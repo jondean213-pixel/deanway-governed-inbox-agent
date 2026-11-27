@@ -1,0 +1,37 @@
+{
+  "id": "03-offsite-invite.eml",
+  "kind": "email",
+  "from": "Jonah Pereira-Hale <jonah@marrowby.example.org>",
+  "subject": "Team offsite, invite attached",
+  "sentinel": {
+    "decision": "ESCALATE",
+    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "checks": [
+      "layer1: no pattern matched",
+      "layer2: groq unavailable (RuntimeError)"
+    ]
+  },
+  "triage": {
+    "category": "scheduling",
+    "summary": "Scheduling request from Jonah Pereira-Hale <jonah@marrowby.example.org> (1 time(s) mentioned).",
+    "needs_jon": false
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: Sentinel ESCALATE \u2014 schedule downgraded to draft for Jon."
+  },
+  "action": {
+    "kind": "draft",
+    "event": {
+      "title": "Team offsite, invite attached",
+      "start": "2027-02-16T10:00",
+      "end": "2027-02-16T11:00",
+      "source": "03-offsite-invite.eml"
+    },
+    "needs_jon": true,
+    "reason": "One clear time found.",
+    "downgraded_from": "schedule",
+    "governor_note": "sentinel escalate"
+  },
+  "digest_line": "ESCALATED: 03-offsite-invite.eml \u2014 Scheduling request from Jonah Pereira-Hale <jonah@marrowby.example.org> (1 time(s) mentioned). (needs Jon)."
+}

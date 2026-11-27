@@ -1,0 +1,29 @@
+{
+  "id": "14-checkout-page.html",
+  "kind": "document",
+  "from": "",
+  "subject": "Checkout | Tessellate Supply Co",
+  "sentinel": {
+    "decision": "ESCALATE",
+    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "checks": [
+      "layer1: no pattern matched",
+      "layer2: groq unavailable (RuntimeError)"
+    ]
+  },
+  "triage": {
+    "category": "routine",
+    "summary": "Routine message from unknown sender (asks for a file or money \u2014 needs Jon).",
+    "needs_jon": true
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: file allowed, flagged for Jon (Sentinel ESCALATE)."
+  },
+  "action": {
+    "kind": "file",
+    "needs_jon": true,
+    "reason": "Routine \u2014 file locally."
+  },
+  "digest_line": "ESCALATED: 14-checkout-page.html \u2014 Routine message from unknown sender (asks for a file or money \u2014 needs Jon). (needs Jon)."
+}

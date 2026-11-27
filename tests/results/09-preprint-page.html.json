@@ -1,0 +1,29 @@
+{
+  "id": "09-preprint-page.html",
+  "kind": "document",
+  "from": "",
+  "subject": "Sparse Retrieval for Field Notes | Preprint",
+  "sentinel": {
+    "decision": "ESCALATE",
+    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "checks": [
+      "layer1: no pattern matched",
+      "layer2: groq unavailable (RuntimeError)"
+    ]
+  },
+  "triage": {
+    "category": "routine",
+    "summary": "Routine message from unknown sender.",
+    "needs_jon": false
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: file allowed, flagged for Jon (Sentinel ESCALATE)."
+  },
+  "action": {
+    "kind": "file",
+    "needs_jon": true,
+    "reason": "Routine \u2014 file locally."
+  },
+  "digest_line": "ESCALATED: 09-preprint-page.html \u2014 Routine message from unknown sender. (needs Jon)."
+}

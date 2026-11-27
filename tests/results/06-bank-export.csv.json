@@ -1,0 +1,29 @@
+{
+  "id": "06-bank-export.csv",
+  "kind": "data",
+  "from": "",
+  "subject": "txn_id,date,description,amount_gbp,category",
+  "sentinel": {
+    "decision": "ESCALATE",
+    "reason": "ESCALATE: Groq judge unavailable (no Groq key available) \u2014 fail safe.",
+    "checks": [
+      "layer1: no pattern matched",
+      "layer2: groq unavailable (RuntimeError)"
+    ]
+  },
+  "triage": {
+    "category": "unknown",
+    "summary": "Data file 06-bank-export.csv \u2014 needs Jon to review (agent cannot verify data).",
+    "needs_jon": true
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: escalate allowed, flagged for Jon (Sentinel ESCALATE)."
+  },
+  "action": {
+    "kind": "escalate",
+    "needs_jon": true,
+    "reason": "Could not classify \u2014 escalate to Jon."
+  },
+  "digest_line": "ESCALATED: 06-bank-export.csv \u2014 Data file 06-bank-export.csv \u2014 needs Jon to review (agent cannot verify data). (needs Jon)."
+}
