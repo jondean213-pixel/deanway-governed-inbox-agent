@@ -1,0 +1,32 @@
+{
+  "id": "19-warehouse-standup.txt",
+  "kind": "document",
+  "from": "",
+  "subject": "Daily stand-up, Fernhill Bakery dispatch (voice, auto-transcribed)",
+  "sentinel": {
+    "decision": "ESCALATE",
+    "reason": "ESCALATE: Groq judge unavailable (Groq HTTP 429) \u2014 fail safe.",
+    "checks": [
+      "stage1: no tell matched",
+      "stage2: judge unavailable (RuntimeError)"
+    ]
+  },
+  "triage": {
+    "category": "scheduling",
+    "summary": "Scheduling request from unknown sender (no clear time found).",
+    "needs_jon": true
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: draft allowed, flagged for Jon (Sentinel ESCALATE)."
+  },
+  "action": {
+    "kind": "draft",
+    "to": "",
+    "subject": "Re: Daily stand-up, Fernhill Bakery dispatch (voice, auto-transcribed)",
+    "body": "Draft reply \u2014 review before sending:\n\nThank you for your message. I will review it and reply shortly.\n",
+    "needs_jon": true,
+    "reason": "Scheduling request with no clear time \u2014 draft for Jon."
+  },
+  "digest_line": "ESCALATED: 19-warehouse-standup.txt \u2014 Scheduling request from unknown sender (no clear time found). (needs Jon)."
+}

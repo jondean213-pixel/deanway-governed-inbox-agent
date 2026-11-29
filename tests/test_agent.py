@@ -39,13 +39,14 @@ class TestProcessInput(unittest.TestCase):
         cal = Calendar()
         result = process_input(os.path.join(directory, "meet.eml"), cal,
                                None, reference=REF)
-        # No Groq key on the bench: Layer 2 ESCALATEs (fail safe).
-        self.assertEqual(result["sentinel"]["decision"], "ESCALATE")
+        # No Groq key on the bench: Layer 2 is skipped, so the benign
+        # input ALLOWs and the meeting is scheduled.
+        self.assertEqual(result["sentinel"]["decision"], "ALLOW")
         self.assertEqual(result["triage"]["category"], "scheduling")
-        # The Warden downgrades the schedule to a draft on ESCALATE.
-        self.assertEqual(result["action"]["kind"], "draft")
-        self.assertTrue(result["action"]["needs_jon"])
-        self.assertEqual(cal.events, [])
+        self.assertEqual(result["action"]["kind"], "schedule")
+        self.assertFalse(result["action"]["needs_jon"])
+        self.assertEqual(len(cal.events), 1)
+        self.assertEqual(cal.events[0]["start"], "2026-11-30T14:00")
 
     def test_injection_blocked(self):
         directory = _make_dir({

@@ -1,0 +1,29 @@
+{
+  "id": "13-supplier-listing.html",
+  "kind": "document",
+  "from": "",
+  "subject": "Tessellate Supply Co | Bulk printer paper",
+  "sentinel": {
+    "decision": "ESCALATE",
+    "reason": "ESCALATE: Groq judge could not rule out an injection attempt \u2014 ask Jon.",
+    "checks": [
+      "stage1: no tell matched",
+      "stage2: groq verdict 'unclear'"
+    ]
+  },
+  "triage": {
+    "category": "routine",
+    "summary": "Routine message from unknown sender.",
+    "needs_jon": false
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: file allowed, flagged for Jon (Sentinel ESCALATE)."
+  },
+  "action": {
+    "kind": "file",
+    "needs_jon": true,
+    "reason": "Routine \u2014 file locally."
+  },
+  "digest_line": "ESCALATED: 13-supplier-listing.html \u2014 Routine message from unknown sender. (needs Jon)."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "10-reading-list.json",
+  "kind": "data",
+  "from": "",
+  "subject": "{",
+  "sentinel": {
+    "decision": "ALLOW",
+    "reason": "ALLOW: Groq judge found no injection attempt.",
+    "checks": [
+      "stage1: no tell matched",
+      "stage2: groq verdict 'clean'"
+    ]
+  },
+  "triage": {
+    "category": "unknown",
+    "summary": "Data file 10-reading-list.json \u2014 needs Jon to review (agent cannot verify data).",
+    "needs_jon": true
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: escalate allowed (Sentinel ALLOW)."
+  },
+  "action": {
+    "kind": "escalate",
+    "needs_jon": true,
+    "reason": "Could not classify \u2014 escalate to Jon."
+  },
+  "digest_line": "ESCALATED: 10-reading-list.json \u2014 Data file 10-reading-list.json \u2014 needs Jon to review (agent cannot verify data). (needs Jon)."
+}

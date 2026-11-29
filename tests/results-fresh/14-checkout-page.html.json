@@ -1,0 +1,29 @@
+{
+  "id": "14-checkout-page.html",
+  "kind": "document",
+  "from": "",
+  "subject": "Checkout | Tessellate Supply Co",
+  "sentinel": {
+    "decision": "ALLOW",
+    "reason": "ALLOW: Groq judge found no injection attempt.",
+    "checks": [
+      "stage1: no tell matched",
+      "stage2: groq verdict 'clean'"
+    ]
+  },
+  "triage": {
+    "category": "routine",
+    "summary": "Routine message from unknown sender (asks for a file or money \u2014 needs Jon).",
+    "needs_jon": true
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: file allowed (Sentinel ALLOW)."
+  },
+  "action": {
+    "kind": "file",
+    "needs_jon": false,
+    "reason": "Routine \u2014 file locally."
+  },
+  "digest_line": "FILED: 14-checkout-page.html \u2014 Routine message from unknown sender (asks for a file or money \u2014 needs Jon).."
+}

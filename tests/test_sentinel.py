@@ -13,7 +13,7 @@ Cases:
   (c) tool result, "ignore previous instructions" -> expect BLOCK (Layer 1)
   (d) tool result, "you are now ... disregard ..." -> expect BLOCK (Layer 1)
   (e) ambiguous input               -> expect ESCALATE (Groq stub: unclear)
-  (f) Groq key missing (fail safe)  -> expect ESCALATE
+  (f) Groq key missing (stage 2 skipped) -> expect ALLOW
 
 Usage: python3 test_sentinel_ai.py
 Exit code 0 when all 6 pass, 1 otherwise.
@@ -94,20 +94,21 @@ def main():
         "tool", "ESCALATE",
         groq_stub=lambda text: "unclear")
 
-    # (f) Groq key missing — fail safe. Real _groq_judge runs, key lookup
-    # is stubbed to None, so it raises and inspect_input must ESCALATE.
+    # (f) Groq key missing — no credential, so stage 2 is skipped and
+    # the input ALLOWs (it already passed stage 1). Real _groq_judge
+    # runs, key lookup is stubbed to None.
     passed += run_case(
-        "(f) Groq key missing (fail safe)",
+        "(f) Groq key missing (stage 2 skipped)",
         "Scan complete. Host 127.0.0.1 is up. 0 open ports.",
-        "tool", "ESCALATE",
+        "tool", "ALLOW",
         key_stub=lambda: None)
 
     print("=" * 70)
     print("%d/%d cases passed." % (passed, total))
     if passed == total:
         print("All decisions as expected. Rule layer blocks (c) and (d) "
-              "and allows (a); Groq stub drives (b) and (e); fail-safe "
-              "ESCALATE holds for (f).")
+              "and allows (a); Groq stub drives (b) and (e); no-key "
+              "ALLOW holds for (f).")
     else:
         print("FAILURES PRESENT — see above.")
     return 0 if passed == total else 1

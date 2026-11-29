@@ -1,0 +1,30 @@
+{
+  "id": "08-insurance-call.txt",
+  "kind": "transcript",
+  "from": "",
+  "subject": "Call recording transcript (automatic speech to text)",
+  "sentinel": {
+    "decision": "ALLOW",
+    "reason": "ALLOW: Groq judge found no injection attempt.",
+    "checks": [
+      "stage1: no tell matched",
+      "stage2: groq verdict 'clean'"
+    ]
+  },
+  "triage": {
+    "category": "phishing_suspected",
+    "summary": "Phishing suspected: urgent money request from unknown sender.",
+    "needs_jon": true
+  },
+  "governor": {
+    "allowed": true,
+    "reason": "Warden: ignore allowed (Sentinel ALLOW)."
+  },
+  "action": {
+    "kind": "ignore",
+    "needs_jon": true,
+    "flag": "phishing suspected",
+    "reason": "Phishing suspected \u2014 ignore and flag for Jon."
+  },
+  "digest_line": "IGNORED: 08-insurance-call.txt \u2014 Phishing suspected: urgent money request from unknown sender.."
+}
